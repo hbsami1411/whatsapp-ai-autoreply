@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: whatsapp-ai-autoreply
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 app:app
+    healthCheckPath: /healthz
+    envVars:
+      - key: VERIFY_TOKEN
+        sync: false
+      - key: META_APP_SECRET
+        sync: false
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: PHONE_NUMBER_ID
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GRAPH_VERSION
+        value: v21.0
+      - key: BOT_NAME
+        value: Assistant
+      - key: BUSINESS_NAME
+        sync: false
+      - key: BUSINESS_LOCATION
+        sync: false
+      - key: BUSINESS_HOURS
+        sync: false
+      - key: BUSINESS_INFO
+        sync: false
